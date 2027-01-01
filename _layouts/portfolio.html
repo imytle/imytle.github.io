@@ -1,97 +1,245 @@
 <!doctype html>
-<html lang="{% if page.lang == "ko" %}ko{% else %}en{% endif %}">
+<html lang="{% if page.lang == 'ko' %}ko{% else %}en{% endif %}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Youngtaek Lee | GIST EECS</title>
-<meta name="description" content="{% if page.lang == "ko" %}GIST 전기전자컴퓨터공학부 연구 및 프로젝트를 소개합니다.{% else %}Youngtaek Lee studies low-bit quantization and hardware for efficient LLM inference at GIST.{% endif %}">
+<meta name="description" content="{% if page.lang == 'ko' %}GIST에서 저비트 양자화를 연구하는 Youngtaek Lee의 홈페이지입니다.{% else %}Youngtaek Lee studies low-bit quantization and hardware for efficient LLM inference at GIST.{% endif %}">
 <link rel="alternate" hreflang="ko" href="/ko.html">
 <link rel="alternate" hreflang="en" href="/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Lora:wght@400;700&amp;display=swap">
-<style>*{box-sizing:border-box}
-body{margin:0;background:#fff;color:#293847;font:16px/1.7 Inter,Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.012em;overflow-wrap:break-word}
-.wrap{width:min(100% - 10vw,980px);margin:auto}
-a,summary{color:#155bac;text-decoration:none;cursor:pointer}
-a:hover,summary:hover{text-decoration:underline;text-underline-offset:4px}
-a:focus-visible,summary:focus-visible{outline:2px solid #155bac;outline-offset:4px}
-.skip{position:absolute;top:-100px;background:white;padding:8px}.skip:focus{top:0}
-header{border-bottom:1px solid #e1e5ea}
-.bar,nav,.langs,.contact,.title,footer .wrap{display:flex;align-items:center}
-.bar{min-height:74px;gap:28px}
-.logo{margin-right:auto;font:700 39px/1 Lora,Georgia,serif;letter-spacing:-.11em;color:#132539}
-.logo b{color:#155bac}.logo:hover{text-decoration:none}
-nav{gap:32px;font-size:15.2px}nav a{color:inherit}
-.langs{border-left:1px solid #d2d8df;padding-left:26px;gap:11px;font-size:14px;line-height:1.2}
-.langs a{color:#596878}.langs strong{color:#155bac}
-.bio{display:grid;grid-template-columns:minmax(0,1fr) 216px;gap:8.5%;align-items:center;padding:58.4px 17.6px 60.8px 0}
-h1,h2,h3,p,dl,dd{margin:0}h1,h2,h3{color:#132539}
-h1,h2{font-family:Lora,Georgia,"Noto Serif KR",serif;font-weight:400}
-h1{font-size:54.4px;letter-spacing:-.054em;line-height:1.16}
-h1 small{font:400 22.88px/1.3 Inter,sans-serif;color:#596878;letter-spacing:-.04em;white-space:nowrap;margin-left:6px}
-.role{margin-top:10.4px;font-size:16.96px;color:#405674}
-.role a{color:inherit}
-.intro{margin-top:21px}p{line-height:1.76}p+p{margin-top:10.72px}
-.contact{flex-wrap:wrap;gap:8px 23px;margin-top:23px;font-size:15.36px}
-.contact a,.more{display:inline-flex;align-items:center;gap:7px}
-svg{display:block;width:100%;height:auto}
-.icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-.portrait{width:100%;border-radius:9px;overflow:hidden}
-.title{justify-content:space-between;gap:12px;border-bottom:1px solid #cfd7df;padding-bottom:14px}
-h2{font-size:32px;line-height:1.25;letter-spacing:-.045em}
-.more,summary{font-size:15.36px}
-article{display:grid;grid-template-columns:264px 1fr;gap:32.8px;padding:30.4px 0;align-items:center;border-bottom:1px solid #e1e5ea}
-article svg{border-radius:7px}
-h3{font-size:20.32px;line-height:1.43;letter-spacing:-.034em}
-h3 a{color:inherit}
-.meta,dt,footer{font-size:15px;color:#596878}
-.meta{margin:5px 0 9px}
-summary{list-style:none;width:fit-content;padding:18px 0}
-summary::-webkit-details-marker{display:none}
-summary:before{content:"+";margin-right:10px}details[open] summary:before{content:"−"}
-details article{padding-top:8px}
-section[id]{scroll-margin-top:24px}section+section:not(#research){margin-top:50px}
-.row{display:grid;grid-template-columns:198px 1fr;gap:16px;padding:21px 0;border-bottom:1px solid #e1e5ea}
-dt{padding-top:2px}dd h3{font-size:18px;margin-bottom:4px}
-footer{margin-top:73.6px;border-top:1px solid #e1e5ea;font-size:14.4px}
-footer .wrap{min-height:77px;gap:8px 22px;flex-wrap:wrap;padding:18px 0}
-footer a:last-child{margin-left:auto}
-:lang(ko){word-break:keep-all}
-@media(max-width:800px){.bio{gap:5%;grid-template-columns:1fr 26%;padding-right:0}h1{font-size:42px}nav{gap:16px}.bar{gap:16px}.langs{padding-left:14px}article{grid-template-columns:32% 1fr;gap:22px}.row{grid-template-columns:150px 1fr}}
-@media(max-width:650px){.bar{flex-wrap:wrap;padding:15px 0 12px;gap:13px}.logo{font-size:32px}.langs{border:0}nav{order:3;width:100%;justify-content:space-between;font-size:clamp(11px,3.45vw,15px);gap:4px}.bio{display:block;padding:34px 0 42px}.bio:after{content:"";display:block;clear:both}.portrait{float:right;width:26%;margin:4px 0 12px 14px}h1{font-size:clamp(28px,8vw,40px)}h1 small{font-size:16px;margin:0}.role{font-size:14px}.intro{clear:both}body{font-size:15px}.contact{gap:10px 16px;font-size:14px}h2{font-size:25px}.more{font-size:13px}.more svg{display:none}article,.row{grid-template-columns:1fr;gap:12px}article{padding:23px 0}h3{font-size:19px}.row{gap:4px}.title{flex-wrap:wrap}footer .wrap{display:grid}footer a:last-child{margin:0}}
-@media(min-width:651px){.portrait{grid-column:2;grid-row:1}.copy{grid-area:1/1}}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}</style>
+<style>
+* { box-sizing:border-box }
+
+body { margin:0; background:#fff; color:#293847; font:16px/1.7 Inter,Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; letter-spacing:-.012em; overflow-wrap:break-word }
+
+.wrap { width:min(100% - 10vw,980px); margin:auto }
+
+a,summary { color:#155bac; text-decoration:none; cursor:pointer }
+
+a:hover,summary:hover { text-decoration:underline; text-underline-offset:4px }
+
+a:focus-visible,summary:focus-visible { outline:2px solid #155bac; outline-offset:4px }
+
+.skip { position:absolute; top:-100px; background:white; padding:8px }
+.skip:focus { top:0 }
+
+header { border-bottom:1px solid #e1e5ea }
+
+.bar,nav,.langs,.contact,.title,footer .wrap { display:flex; align-items:center }
+
+.bar { min-height:74px; gap:28px }
+
+.logo { margin-right:auto; font:700 39px/1 Lora,Georgia,serif; letter-spacing:-.11em; color:#132539 }
+
+.logo b { color:#155bac }
+.logo:hover { text-decoration:none }
+
+nav { gap:32px; font-size:15.2px }
+nav a { color:inherit }
+
+.langs { border-left:1px solid #d2d8df; padding-left:26px; gap:11px; font-size:14px; line-height:1.2 }
+
+.langs a { color:#596878 }
+.langs strong { color:#155bac }
+
+.bio { display:grid; grid-template-columns:minmax(0,1fr) 216px; gap:8.5%; align-items:center; padding:58.4px 17.6px 60.8px 0 }
+
+h1,h2,h3,p,dl,dd { margin:0 }
+h1,h2,h3 { color:#132539 }
+
+h1,h2 { font-family:Lora,Georgia,"Noto Serif KR",serif; font-weight:400 }
+
+h1 { font-size:54.4px; letter-spacing:-.054em; line-height:1.16 }
+
+h1 small { font:400 22.88px/1.3 Inter,sans-serif; color:#596878; letter-spacing:-.04em; white-space:nowrap; margin-left:6px }
+
+.role { margin-top:10.4px; font-size:16.96px; color:#405674 }
+
+.role a { color:inherit }
+
+.intro { margin-top:21px }
+p { line-height:1.76 }
+p+p { margin-top:10.72px }
+
+.contact { flex-wrap:wrap; gap:8px 23px; margin-top:23px; font-size:15.36px }
+
+.contact a,.more { display:inline-flex; align-items:center; gap:7px }
+
+svg { display:block; width:100%; height:auto }
+
+.icon { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round }
+
+.portrait { width:100%; border-radius:9px; overflow:hidden }
+
+.title { justify-content:space-between; gap:12px; border-bottom:1px solid #cfd7df; padding-bottom:14px }
+
+h2 { font-size:32px; line-height:1.25; letter-spacing:-.045em }
+
+.more,summary { font-size:15.36px }
+
+article { display:grid; grid-template-columns:264px 1fr; gap:32.8px; padding:30.4px 0; align-items:center; border-bottom:1px solid #e1e5ea }
+
+article svg { border-radius:7px }
+
+h3 { font-size:20.32px; line-height:1.43; letter-spacing:-.034em }
+
+h3 a { color:inherit }
+
+.meta,dt,footer { font-size:15px; color:#596878 }
+
+.meta { margin:5px 0 9px }
+
+summary { list-style:none; width:fit-content; padding:18px 0 }
+
+summary::-webkit-details-marker { display:none }
+
+summary:before { content:"+"; margin-right:10px }
+details[open] summary:before { content:"−" }
+
+details article { padding-top:8px }
+
+section[id] { scroll-margin-top:24px }
+section+section:not(#research) { margin-top:50px }
+
+.row { display:grid; grid-template-columns:198px 1fr; gap:16px; padding:21px 0; border-bottom:1px solid #e1e5ea }
+
+dt { padding-top:2px }
+dd h3 { font-size:18px; margin-bottom:4px }
+
+footer { margin-top:73.6px; border-top:1px solid #e1e5ea; font-size:14.4px }
+
+footer .wrap { min-height:77px; gap:8px 22px; flex-wrap:wrap; padding:18px 0 }
+
+footer a:last-child { margin-left:auto }
+
+:lang(ko) { word-break:keep-all }
+
+@media(max-width:800px) { .bio { gap:5%; grid-template-columns:1fr 26%; padding-right:0 }
+h1 { font-size:42px }
+nav { gap:16px }
+.bar { gap:16px }
+.langs { padding-left:14px }
+article { grid-template-columns:32% 1fr; gap:22px }
+.row { grid-template-columns:150px 1fr }
+ }
+
+@media(max-width:650px) { .bar { flex-wrap:wrap; padding:15px 0 12px; gap:13px }
+.logo { font-size:32px }
+.langs { border:0 }
+nav { order:3; width:100%; justify-content:space-between; font-size:clamp(11px,3.45vw,15px); gap:4px }
+.bio { display:block; padding:34px 0 42px }
+.bio:after { content:""; display:block; clear:both }
+.portrait { float:right; width:min(24%,94px); margin:3px 0 10px 14px }
+h1 { font-size:clamp(28px,8vw,40px) }
+h1 small { font-size:16px; margin:0 }
+.role { font-size:14px }
+.intro { margin-top:18px }
+body { font-size:15px }
+.contact { gap:10px 16px; font-size:14px }
+h2 { font-size:25px }
+.more { font-size:13px }
+.more svg { display:none }
+article,.row { grid-template-columns:1fr; gap:12px }
+article svg { max-width:400px; margin:auto }
+article { padding:23px 0 }
+h3 { font-size:19px }
+.row { gap:4px }
+.title { flex-wrap:wrap }
+footer .wrap { display:grid }
+footer a:last-child { margin:0 }
+ }
+
+@media(min-width:540px) and (max-width:650px) { article { grid-template-columns:34% 1fr; gap:18px }
+ }
+@media(min-width:651px) { .portrait { grid-column:2; grid-row:1 }
+.copy { grid-area:1/1 }
+ }
+
+@media(prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth }
+ }
+</style>
 </head>
 <body id="top">
-<a class="skip" href="#main">{% if page.lang == "ko" %}본문 바로가기{% else %}Skip to content{% endif %}</a>
+<a class="skip" href="#main">{% if page.lang == 'ko' %}본문 바로가기{% else %}Skip to content{% endif %}</a>
 <header><div class="wrap bar"><a href="#top" class="logo" aria-label="Youngtaek Lee">YL<b>.</b></a>
-<nav aria-label="{% if page.lang == "ko" %}주 메뉴{% else %}Main{% endif %}"><a href="#research">{% if page.lang == "ko" %}연구{% else %}Research{% endif %}</a><a href="#experience">{% if page.lang == "ko" %}경력{% else %}Experience{% endif %}</a><a href="#awards">{% if page.lang == "ko" %}수상{% else %}Awards{% endif %}</a><a href="#education">{% if page.lang == "ko" %}학력{% else %}Education{% endif %}</a></nav>
-<div class="langs">{% if page.lang == "ko" %}<strong>KO</strong><a href="/" lang="en" aria-label="English">EN</a>{% else %}<a href="/ko.html" lang="ko" aria-label="한국어">KO</a><strong>EN</strong>{% endif %}</div></div></header>
+<nav aria-label="{% if page.lang == 'ko' %}주 메뉴{% else %}Main{% endif %}"><a href="#research">{% if page.lang == 'ko' %}연구{% else %}Research{% endif %}</a><a href="#experience">{% if page.lang == 'ko' %}경력{% else %}Experience{% endif %}</a><a href="#awards">{% if page.lang == 'ko' %}수상{% else %}Awards{% endif %}</a><a href="#education">{% if page.lang == 'ko' %}학력{% else %}Education{% endif %}</a></nav>
+<div class="langs">{% if page.lang == 'ko' %}<strong>KO</strong><a href="/" lang="en" aria-label="English">EN</a>{% else %}<a href="/ko.html" lang="ko" aria-label="한국어">KO</a><strong>EN</strong>{% endif %}</div></div></header>
 <main id="main" class="wrap">
 <section class="bio">
-<div class="portrait">{% include yl-chip.html %}</div>
+<div class="portrait">{% include yl-chip.svg %}</div>
 <div class="copy"><h1>Youngtaek Lee</h1>
-<div class="role">{% if page.lang == "ko" %}<a href="https://www.gist.ac.kr/">광주과학기술원 전기전자컴퓨터공학부</a> · 학부생{% else %}B.S. Candidate, <a href="https://www.gist.ac.kr/">GIST EECS</a> &nbsp;·&nbsp; Gwangju, South Korea{% endif %}</div>
+<div class="role">{% if page.lang == 'ko' %}<a href="https://www.gist.ac.kr/">광주과학기술원 전기전자컴퓨터공학부</a> · 학부생{% else %}B.S. Candidate, <a href="https://www.gist.ac.kr/">GIST EECS</a> &nbsp;·&nbsp; Gwangju, South Korea{% endif %}</div>
 <div class="intro">
-<p>{% if page.lang == "ko" %}광주과학기술원(GIST) 전기전자컴퓨터공학부에 재학 중입니다. 대규모 언어 모델(LLM)의 추론 효율을 높이기 위해 하드웨어와 소프트웨어를 함께 설계하는 방법을 연구합니다.{% else %}I study electrical engineering and computer science at the Gwangju Institute of Science and Technology. I work on hardware and software for efficient inference with large language models (LLMs).{% endif %}</p>
-<p>{% if page.lang == "ko" %}현재 GIST에서 저비트 양자화를 연구하고 있습니다. 특히 모델의 가중치를 표현하는 방식이 추론 정확도와 메모리 사용량에 어떤 영향을 주는지에 관심이 있습니다.{% else %}In Professor Sangjin Kim’s lab at GIST, I study low-bit quantization. I’m interested in how the way we represent model weights affects both prediction accuracy and memory use.{% endif %}</p>
+<p>{% if page.lang == 'ko' %}광주과학기술원(GIST) 전기전자컴퓨터공학부에 재학 중입니다. 대규모 언어 모델(LLM)의 추론 효율을 높이기 위해 하드웨어와 소프트웨어를 함께 설계하는 방법을 연구합니다.{% else %}I study electrical engineering and computer science at the Gwangju Institute of Science and Technology. I work on hardware and software for efficient inference with large language models (LLMs).{% endif %}</p>
+<p>{% if page.lang == 'ko' %}현재 GIST에서 저비트 양자화를 연구하고 있습니다. 특히 모델의 가중치를 표현하는 방식이 추론 정확도와 메모리 사용량에 어떤 영향을 주는지에 관심이 있습니다.{% else %}In Professor Sangjin Kim’s lab at GIST, I study low-bit quantization. I’m interested in how the way we represent model weights affects both prediction accuracy and memory use.{% endif %}</p>
 </div>
 <div class="contact">
-<a href="mailto:imlyt2003@berkeley.edu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2z M2 5l10 8 10-8"/></svg>{% if page.lang == "ko" %}이메일{% else %}Email{% endif %}</a>
+<a href="mailto:imlyt2003@berkeley.edu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2z M2 5l10 8 10-8"/></svg>{% if page.lang == 'ko' %}이메일{% else %}Email{% endif %}</a>
 <a href="/assets/pdf/CV_Youngtaek_Lee.pdf"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h6"/></svg>CV (PDF)</a>
 <a href="https://github.com/imytle"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 22v-4c-4 1-4-2-6-2m12 6v-4c0-1-.3-2-1-2.5 5-.5 7-3 7-7 0-2-1-3-2-4 0-1 0-2-.3-3-2 0-3 1-4 1.5a13 13 0 0 0-6 0C7 2 6 1.5 5 1.5c-.4 1-.4 2-.2 3-1 1-2 2-2 4 0 4 2 6.5 7 7C9 16 9 17 9 18"/></svg>GitHub</a>
 <a href="https://linkedin.com/in/youngtaek-lee-7b3b30335"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3z M7 10v7M7 7v.3M11 10v7m0-4a3 3 0 0 1 6 0v4"/></svg>LinkedIn</a>
-</div></div></section>
-<section id="research"><div class="title"><h2>{% if page.lang == "ko" %}연구 및 프로젝트{% else %}Research &amp; Projects{% endif %}</h2><a class="more" href="#additional"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg>{% if page.lang == "ko" %}더 보기{% else %}More projects{% endif %}</a></div>
-<article>{% include yl-vq.html %}<div><h3>{% if page.lang == "ko" %}LLM 추론을 위한 저비트 양자화{% else %}Low-bit quantization for LLM inference{% endif %}</h3><div class="meta">{% if page.lang == "ko" %}GIST Symple Lab · 2026.09 – 현재{% else %}GIST Symple Lab · Sep 2026 – Present{% endif %}</div><p>{% if page.lang == "ko" %}여러 가중치가 하나의 스케일을 공유하는 블록 스케일링과 가중치 묶음을 하나의 인덱스로 표현하는 벡터 양자화를 연구합니다.{% else %}I study two ways to compress model weights. Block scaling shares a scale across several weights, while vector quantization represents a group of weights with a single index.{% endif %}</p></div></article>
-<article>{% include yl-robot.html %}<div><h3>{% if page.lang == "ko" %}카메라로 공을 추적하는 탁구 로봇{% else %}A vision-guided table tennis robot{% endif %}</h3><div class="meta">{% if page.lang == "ko" %}GIST AX Challenge 1위 · 2026.08{% else %}First place, GIST AX Challenge · Aug 2026{% endif %}</div><p>{% if page.lang == "ko" %}팀원들과 C로 구현한 공의 궤적 예측 알고리즘을 3D 프린팅으로 제작한 로봇에 적용했습니다. 역기구학을 이용해 예상 타점으로 라켓을 움직였습니다.{% else %}Our team combined a trajectory predictor written in C with a 3D-printed robot. We used inverse kinematics to move the paddle to the predicted point of contact.{% endif %}</p></div></article>
-<details id="additional"><summary>{% if page.lang == "ko" %}다른 프로젝트 1개{% else %}One other project{% endif %}</summary>
-<article>{% include yl-sensor.html %}<div><h3>{% if page.lang == "ko" %}바이오센서를 위한 오그제틱 구조{% else %}Auxetic structures for biosensors{% endif %}</h3><div class="meta">{% if page.lang == "ko" %}GIST 스마트 융합 소재 아이디어 공모전 · 2023.10{% else %}GIST Smart Convergence Material Idea Contest · Oct 2023{% endif %}</div><p>{% if page.lang == "ko" %}잡아당기면 폭도 함께 넓어지는 오그제틱 구조를 침습형 바이오센서에 적용하는 아이디어를 제안했습니다.{% else %}I proposed using structures that expand sideways when stretched in invasive biosensors.{% endif %}</p></div></article></details></section>
-<section id="experience"><div class="title"><h2>{% if page.lang == "ko" %}경력{% else %}Experience{% endif %}</h2></div><dl><div class="row"><dt>{% if page.lang == "ko" %}2026.09 – 현재{% else %}Sep 2026 – Present{% endif %}</dt><dd><h3>GIST System-level Memory, Processor, and Logic Engineering Lab</h3>{% if page.lang == "ko" %}학부 연구 인턴으로 LLM 추론을 위한 저비트 양자화 알고리즘과 하드웨어를 함께 연구합니다. 지도교수는 Sangjin Kim 교수님입니다.{% else %}Research intern with Professor Sangjin Kim. I study how hardware design and quantization algorithms interact during LLM inference.{% endif %}</dd></div><div class="row"><dt>{% if page.lang == "ko" %}2026.03 – 07{% else %}Mar – Jul 2026{% endif %}</dt><dd><h3>GIST Nano Electronics &amp; Optoelectronics Laboratory</h3>{% if page.lang == "ko" %}학부 연구 인턴으로 2차원 소재 기반 뉴로모픽 소자를 제작했습니다. 지도교수는 Dongho Kang 교수님입니다.{% else %}As a research intern with Professor Dongho Kang, I fabricated neuromorphic devices using two-dimensional materials.{% endif %}</dd></div></dl></section>
-<section id="awards"><div class="title"><h2>{% if page.lang == "ko" %}수상 및 장학금{% else %}Awards &amp; Honors{% endif %}</h2></div><dl><div class="row"><dt>{% if page.lang == "ko" %}2026.08{% else %}Aug 2026{% endif %}</dt><dd>{% if page.lang == "ko" %}<strong>1위</strong> · GIST AX Challenge{% else %}<strong>First place</strong> · GIST AX Challenge{% endif %}</dd></div><div class="row"><dt>{% if page.lang == "ko" %}2026.06{% else %}Jun 2026{% endif %}</dt><dd>{% if page.lang == "ko" %}<strong>대통령과학장학금</strong> · 한국장학재단{% else %}<strong>National Presidential Science Scholarship</strong> · Korea Student Aid Foundation{% endif %}</dd></div><div class="row"><dt>{% if page.lang == "ko" %}2023.10{% else %}Oct 2023{% endif %}</dt><dd>{% if page.lang == "ko" %}<strong>1위</strong> · GIST 스마트 융합 소재 아이디어 공모전{% else %}<strong>First place</strong> · GIST Smart Convergence Material Idea Contest{% endif %}</dd></div></dl></section>
-<section id="education"><div class="title"><h2>{% if page.lang == "ko" %}학력{% else %}Education{% endif %}</h2></div><dl><div class="row"><dt>{% if page.lang == "ko" %}2022 – 현재{% else %}2022 – Present{% endif %}</dt><dd>{% if page.lang == "ko" %}<h3>광주과학기술원</h3>전기전자컴퓨터공학부 학사과정{% else %}<h3>Gwangju Institute of Science and Technology</h3>B.S. in Electrical Engineering and Computer Science, in progress{% endif %}</dd></div><div class="row"><dt>2023</dt><dd>{% if page.lang == "ko" %}<h3>캘리포니아 대학교 버클리</h3>여름학기 방문학생{% else %}<h3>University of California, Berkeley</h3>Visiting student · Summer Session{% endif %}</dd></div><div class="row"><dt>2019 – 2022</dt><dd>{% if page.lang == "ko" %}<h3>한성과학고등학교</h3>{% else %}<h3>Hansung Science High School</h3>{% endif %}</dd></div></dl></section>
+</div></div>
+</section>
+
+<section id="research"><div class="title"><h2>{% if page.lang == 'ko' %}연구 및 프로젝트{% else %}Research &amp; Projects{% endif %}</h2><a class="more" href="#additional"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg>{% if page.lang == 'ko' %}더 보기{% else %}More projects{% endif %}</a></div>
+
+<article>
+{% include yl-vq.svg %}<div><h3>{% if page.lang == 'ko' %}LLM 추론을 위한 저비트 양자화{% else %}Low-bit quantization for LLM inference{% endif %}</h3>
+<div class="meta">{% if page.lang == 'ko' %}GIST Symple Lab · 2026.09 – 현재{% else %}GIST Symple Lab · Sep 2026 – Present{% endif %}</div><p>{% if page.lang == 'ko' %}여러 가중치가 하나의 스케일을 공유하는 블록 스케일링과 가중치 묶음을 하나의 인덱스로 표현하는 벡터 양자화를 연구합니다.{% else %}I study two ways to compress model weights. Block scaling shares a scale across several weights, while vector quantization represents a group of weights with a single index.{% endif %}</p></div>
+</article>
+
+
+<article>
+{% include yl-robot.svg %}<div><h3>{% if page.lang == 'ko' %}카메라로 공을 추적하는 탁구 로봇{% else %}A vision-guided table tennis robot{% endif %}</h3>
+<div class="meta">{% if page.lang == 'ko' %}GIST AX Challenge 1위 · 2026.08{% else %}First place, GIST AX Challenge · Aug 2026{% endif %}</div><p>{% if page.lang == 'ko' %}팀원들과 C로 구현한 공의 궤적 예측 알고리즘을 3D 프린팅으로 제작한 로봇에 적용했습니다. 역기구학을 이용해 예상 타점으로 라켓을 움직였습니다.{% else %}Our team combined a trajectory predictor written in C with a 3D-printed robot. We used inverse kinematics to move the paddle to the predicted point of contact.{% endif %}</p></div>
+</article>
+
+<details id="additional"><summary>{% if page.lang == 'ko' %}다른 프로젝트 1개{% else %}One other project{% endif %}</summary>
+
+<article>
+{% include yl-sensor.svg %}<div><h3>{% if page.lang == 'ko' %}바이오센서를 위한 오그제틱 구조{% else %}Auxetic structures for biosensors{% endif %}</h3>
+<div class="meta">{% if page.lang == 'ko' %}GIST 스마트 융합 소재 아이디어 공모전 · 2023.10{% else %}GIST Smart Convergence Material Idea Contest · Oct 2023{% endif %}</div><p>{% if page.lang == 'ko' %}잡아당기면 폭도 함께 넓어지는 오그제틱 구조를 침습형 바이오센서에 적용하는 아이디어를 제안했습니다.{% else %}I proposed using structures that expand sideways when stretched in invasive biosensors.{% endif %}</p></div>
+</article>
+</details>
+</section>
+
+<section id="experience"><div class="title"><h2>{% if page.lang == 'ko' %}경력{% else %}Experience{% endif %}</h2></div><dl>
+<div class="row"><dt>{% if page.lang == 'ko' %}2026.09 – 현재{% else %}Sep 2026 – Present{% endif %}</dt><dd><h3>GIST System-level Memory, Processor, and Logic Engineering Lab</h3>
+{% if page.lang == 'ko' %}학부 연구 인턴으로 LLM 추론을 위한 저비트 양자화 알고리즘과 하드웨어를 함께 연구합니다. 지도교수는 Sangjin Kim 교수님입니다.{% else %}Research intern with Professor Sangjin Kim. I study how hardware design and quantization algorithms interact during LLM inference.{% endif %}</dd>
+</div>
+<div class="row"><dt>{% if page.lang == 'ko' %}2026.03 – 07{% else %}Mar – Jul 2026{% endif %}</dt><dd><h3>GIST Nano Electronics &amp; Optoelectronics Laboratory</h3>
+{% if page.lang == 'ko' %}학부 연구 인턴으로 2차원 소재 기반 뉴로모픽 소자를 제작했습니다. 지도교수는 Dongho Kang 교수님입니다.{% else %}As a research intern with Professor Dongho Kang, I fabricated neuromorphic devices using two-dimensional materials.{% endif %}</dd>
+</div></dl>
+</section>
+
+<section id="awards"><div class="title"><h2>{% if page.lang == 'ko' %}수상 및 장학금{% else %}Awards &amp; Honors{% endif %}</h2></div><dl>
+<div class="row"><dt>{% if page.lang == 'ko' %}2026.08{% else %}Aug 2026{% endif %}</dt><dd>{% if page.lang == 'ko' %}<strong>1위</strong> · GIST AX Challenge{% else %}<strong>First place</strong> · GIST AX Challenge{% endif %}</dd>
+</div>
+<div class="row"><dt>{% if page.lang == 'ko' %}2026.06{% else %}Jun 2026{% endif %}</dt><dd>{% if page.lang == 'ko' %}<strong>대통령과학장학금</strong> · 한국장학재단{% else %}<strong>National Presidential Science Scholarship</strong> · Korea Student Aid Foundation{% endif %}</dd>
+</div>
+<div class="row"><dt>{% if page.lang == 'ko' %}2023.10{% else %}Oct 2023{% endif %}</dt><dd>{% if page.lang == 'ko' %}<strong>1위</strong> · GIST 스마트 융합 소재 아이디어 공모전{% else %}<strong>First place</strong> · GIST Smart Convergence Material Idea Contest{% endif %}</dd>
+</div></dl>
+</section>
+
+<section id="education"><div class="title"><h2>{% if page.lang == 'ko' %}학력{% else %}Education{% endif %}</h2></div><dl>
+<div class="row"><dt>{% if page.lang == 'ko' %}2022 – 현재{% else %}2022 – Present{% endif %}</dt><dd>{% if page.lang == 'ko' %}<h3>광주과학기술원</h3>
+전기전자컴퓨터공학부 학사과정{% else %}<h3>Gwangju Institute of Science and Technology</h3>
+B.S. in Electrical Engineering and Computer Science, in progress{% endif %}</dd>
+</div>
+<div class="row"><dt>2023</dt><dd>{% if page.lang == 'ko' %}<h3>캘리포니아 대학교 버클리</h3>
+여름학기 방문학생{% else %}<h3>University of California, Berkeley</h3>
+Visiting student · Summer Session{% endif %}</dd>
+</div>
+<div class="row"><dt>2019 – 2022</dt><dd>{% if page.lang == 'ko' %}<h3>한성과학고등학교</h3>
+{% else %}<h3>Hansung Science High School</h3>
+{% endif %}</dd>
+</div></dl>
+</section>
+
 </main>
-<footer><div class="wrap"><span>© Youngtaek Lee</span><a href="mailto:imlyt2003@gm.gist.ac.kr">imlyt2003@gm.gist.ac.kr</a><a href="/cv/">CV</a><a href="#top">{% if page.lang == "ko" %}맨 위로{% else %}Back to top{% endif %} ↑</a></div></footer>
+<footer><div class="wrap"><span>© Youngtaek Lee</span><a href="mailto:imlyt2003@gm.gist.ac.kr">imlyt2003@gm.gist.ac.kr</a><a href="/cv/">CV</a><a href="#top">{% if page.lang == 'ko' %}맨 위로{% else %}Back to top{% endif %} ↑</a></div></footer>
 <script>document.querySelector('.more').addEventListener('click',function(){document.getElementById('additional').open=true})</script>
 </body></html>
