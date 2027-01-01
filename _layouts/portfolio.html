@@ -59,7 +59,14 @@ h1 small { font:400 22.88px/1.3 Inter,sans-serif; color:#596878; letter-spacing:
 p { line-height:1.76 }
 p+p { margin-top:10.72px }
 
-.contact { flex-wrap:wrap; gap:8px 23px; margin-top:23px; font-size:15.36px }
+.emails { display:flex; align-items:center; flex-wrap:wrap; gap:4px 18px; width:fit-content; max-width:100%; margin-top:21px; padding:10px 14px; border:1px solid #dce4ed; border-radius:7px; font-size:15px }
+.emails span { display:inline-flex; align-items:center; gap:7px; color:#405674; font-weight:600 }
+.emails a { overflow-wrap:anywhere }
+@media(max-width:950px) { .emails { display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:14px }
+.emails span { grid-row:span 2; align-self:start }
+}
+@media(max-width:380px) { .emails { grid-template-columns:1fr; font-size:14px } }
+.contact { flex-wrap:wrap; gap:8px 23px; margin-top:15px; font-size:15.36px }
 
 .contact a,.more { display:inline-flex; align-items:center; gap:7px }
 
@@ -173,8 +180,11 @@ footer a:last-child { margin:0 }
 <p>I study electrical engineering and computer science at the Gwangju Institute of Science and Technology. I work on hardware and software for efficient inference with large language models (LLMs).</p>
 <p>In Professor Sangjin Kim’s lab at GIST, I study low-bit quantization. I’m interested in how the way we represent model weights affects both prediction accuracy and memory use.</p>
 </div>
+<div class="emails"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2z M2 5l10 8 10-8"/></svg>Email</span>
+<a href="mailto:imlyt2003@gm.gist.ac.kr">imlyt2003@gm.gist.ac.kr</a>
+<a href="mailto:imlyt2003@berkeley.edu">imlyt2003@berkeley.edu</a>
+</div>
 <div class="contact">
-<a href="mailto:imlyt2003@berkeley.edu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2z M2 5l10 8 10-8"/></svg>Email</a>
 <a href="/assets/pdf/CV_Youngtaek_Lee.pdf"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h6"/></svg>CV (PDF)</a>
 <a href="https://github.com/imytle"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 22v-4c-4 1-4-2-6-2m12 6v-4c0-1-.3-2-1-2.5 5-.5 7-3 7-7 0-2-1-3-2-4 0-1 0-2-.3-3-2 0-3 1-4 1.5a13 13 0 0 0-6 0C7 2 6 1.5 5 1.5c-.4 1-.4 2-.2 3-1 1-2 2-2 4 0 4 2 6.5 7 7C9 16 9 17 9 18"/></svg>GitHub</a>
 <a href="https://linkedin.com/in/youngtaek-lee-7b3b30335"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3z M7 10v7M7 7v.3M11 10v7m0-4a3 3 0 0 1 6 0v4"/></svg>LinkedIn</a>
@@ -227,8 +237,7 @@ As a research intern with Professor Dongho Kang, I fabricated neuromorphic devic
 </section>
 
 <section id="awards"><div class="title"><h2>Awards &amp; Honors</h2></div><dl>
-<div class="row"><dt>Aug 2026</dt><dd><strong>First place</strong> · GIST AX Challenge –
-<h4>Vision-Guided Autonomous Ping-Pong Robot Design</h4></dd>
+<div class="row"><dt>Aug 2026</dt><dd>First place · GIST AX Challenge – Vision-Guided Autonomous Ping-Pong Robot Design</dd>
 </div>
 <div class="row"><dt>Jun 2026</dt><dd><strong>National Presidential Science Scholarship</strong> · Korea Student Aid Foundation</dd>
 </div>
